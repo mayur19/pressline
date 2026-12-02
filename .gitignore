@@ -1,0 +1,9 @@
+node_modules
+dist
+web/dist
+out
+results
+*.ndjson
+*.pdf
+!tests/**/*.pdf
+package-lock.json
