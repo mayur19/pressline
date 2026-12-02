@@ -1,0 +1,19 @@
+{
+  "seed": 1,
+  "from": 0,
+  "count": 2000,
+  "kind": "mixed",
+  "byKind": {
+    "statement": 1031,
+    "letter": 634,
+    "policy": 317,
+    "catalogue": 18
+  },
+  "transactions": 54095,
+  "coverages": 4086,
+  "clauses": 4841,
+  "catalogueItems": 2910,
+  "paragraphs": 14538,
+  "bytes": 13453227,
+  "sha256": "d0a4399017a071bd6357b0b1f603dfa8cf824ad8f56f7d481c0e9a806de591ad"
+}
