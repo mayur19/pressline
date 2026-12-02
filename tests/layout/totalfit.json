@@ -1,0 +1,215 @@
+{
+ "kind": "totalfit",
+ "cases": [
+  {
+   "id": "TF-01",
+   "text": "We are writing to let you know that your policy renews next month and the premium will change",
+   "sizePt": 10,
+   "measurePt": 168,
+   "expect": [
+    "We are writing to let you know",
+    "that your policy renews next",
+    "month and the premium will",
+    "change"
+   ],
+   "demerits": 24400,
+   "note": "total-fit sets a better last line than first-fit"
+  },
+  {
+   "id": "TF-02",
+   "text": "We are writing to let you know that your policy renews next month and the premium will change",
+   "sizePt": 10,
+   "measurePt": 204,
+   "expect": [
+    "We are writing to let you know that",
+    "your policy renews next month and",
+    "the premium will change"
+   ],
+   "demerits": 680,
+   "note": "three lines; first-fit leaves a very loose middle line"
+  },
+  {
+   "id": "TF-03",
+   "text": "Please check the schedule below and tell us about any change in your circumstances before the renewal date",
+   "sizePt": 10,
+   "measurePt": 180,
+   "expect": [
+    "Please check the schedule below",
+    "and tell us about any change in",
+    "your circumstances before the",
+    "renewal date"
+   ],
+   "demerits": 4933,
+   "note": ""
+  },
+  {
+   "id": "TF-04",
+   "text": "Please check the schedule below and tell us about any change in your circumstances before the renewal date",
+   "sizePt": 10,
+   "measurePt": 240,
+   "expect": [
+    "Please check the schedule below and tell",
+    "us about any change in your circumstances",
+    "before the renewal date"
+   ],
+   "demerits": 729,
+   "note": ""
+  },
+  {
+   "id": "TF-05",
+   "text": "Your statement shows every payment made during the period with the balance carried forward at the end",
+   "sizePt": 10,
+   "measurePt": 150,
+   "expect": [
+    "Your statement shows every",
+    "payment made during the",
+    "period with the balance",
+    "carried forward at the end"
+   ],
+   "demerits": 137022,
+   "note": "four lines where first-fit needs five"
+  },
+  {
+   "id": "TF-06",
+   "text": "Your statement shows every payment made during the period with the balance carried forward at the end",
+   "sizePt": 10,
+   "measurePt": 240,
+   "expect": [
+    "Your statement shows every payment made",
+    "during the period with the balance carried",
+    "forward at the end"
+   ],
+   "demerits": 12456,
+   "note": ""
+  },
+  {
+   "id": "TF-07",
+   "text": "The cover described in this section applies only while the vehicle is used for social and domestic purposes",
+   "sizePt": 10,
+   "measurePt": 204,
+   "expect": [
+    "The cover described in this section",
+    "applies only while the vehicle",
+    "is used for social and domestic",
+    "purposes"
+   ],
+   "demerits": 690913,
+   "note": ""
+  },
+  {
+   "id": "TF-08",
+   "text": "aaa bb cccc d eeeee ff ggg hhhh i jjjjj kk lll",
+   "sizePt": 10,
+   "measurePt": 132,
+   "expect": [
+    "aaa bb cccc d eeeee ff",
+    "ggg hhhh i jjjjj kk lll"
+   ],
+   "demerits": 1124,
+   "note": "two lines where first-fit needs three"
+  },
+  {
+   "id": "TF-09",
+   "text": "aaa bb cccc d eeeee ff ggg hhhh i jjjjj kk lll",
+   "sizePt": 10,
+   "measurePt": 180,
+   "expect": [
+    "aaa bb cccc d eeeee ff ggg hhhh",
+    "i jjjjj kk lll"
+   ],
+   "demerits": 424,
+   "note": ""
+  },
+  {
+   "id": "TF-10",
+   "text": "a b c d e f g h i j k l m n o p",
+   "sizePt": 10,
+   "measurePt": 180,
+   "expect": [
+    "a b c d e f g h i j k l m n o p"
+   ],
+   "demerits": 121,
+   "note": "last line shrinks its spaces to fit (r = -0.2)"
+  },
+  {
+   "id": "TF-11",
+   "text": "If you would like a copy of this letter in large print or another format please contact us",
+   "sizePt": 10,
+   "measurePt": 150,
+   "expect": [
+    "If you would like a copy of",
+    "this letter in large print",
+    "or another format please",
+    "contact us"
+   ],
+   "demerits": 16604,
+   "note": ""
+  },
+  {
+   "id": "TF-12",
+   "text": "If you would like a copy of this letter in large print or another format please contact us",
+   "sizePt": 10,
+   "measurePt": 168,
+   "expect": [
+    "If you would like a copy of",
+    "this letter in large print or",
+    "another format please contact",
+    "us"
+   ],
+   "demerits": 13420,
+   "note": ""
+  },
+  {
+   "id": "TF-13",
+   "text": "Items marked with a star are available for next day delivery to most addresses",
+   "sizePt": 10,
+   "measurePt": 150,
+   "expect": [
+    "Items marked with a star",
+    "are available for next day",
+    "delivery to most addresses"
+   ],
+   "demerits": 15333,
+   "note": ""
+  },
+  {
+   "id": "TF-14",
+   "text": "Items marked with a star are available for next day delivery to most addresses",
+   "sizePt": 10,
+   "measurePt": 180,
+   "expect": [
+    "Items marked with a star are",
+    "available for next day delivery",
+    "to most addresses"
+   ],
+   "demerits": 6625,
+   "note": ""
+  },
+  {
+   "id": "TF-15",
+   "text": "one two three four five six seven eight nine ten eleven twelve",
+   "sizePt": 10,
+   "measurePt": 132,
+   "expect": [
+    "one two three four five",
+    "six seven eight nine",
+    "ten eleven twelve"
+   ],
+   "demerits": 64013,
+   "note": "fitness class penalty decides between near-equal layouts"
+  },
+  {
+   "id": "TF-16",
+   "text": "Notwithstanding the above the insurer may cancel this agreement by giving thirty days notice in writing",
+   "sizePt": 10,
+   "measurePt": 240,
+   "expect": [
+    "Notwithstanding the above the insurer may",
+    "cancel this agreement by giving thirty",
+    "days notice in writing"
+   ],
+   "demerits": 4945,
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "kind": "greedy",
+ "cases": [
+  {
+   "id": "GR-01",
+   "text": "We are writing to let you know that your policy renews next month and the premium will change",
+   "sizePt": 10,
+   "measurePt": 168,
+   "expect": [
+    "We are writing to let you",
+    "know that your policy renews",
+    "next month and the premium",
+    "will change"
+   ],
+   "note": ""
+  },
+  {
+   "id": "GR-02",
+   "text": "Please check the schedule below and tell us about any change in your circumstances before the renewal date",
+   "sizePt": 10,
+   "measurePt": 180,
+   "expect": [
+    "Please check the schedule",
+    "below and tell us about any",
+    "change in your circumstances",
+    "before the renewal date"
+   ],
+   "note": ""
+  },
+  {
+   "id": "GR-03",
+   "text": "Your statement shows every payment made during the period with the balance carried forward at the end",
+   "sizePt": 10,
+   "measurePt": 150,
+   "expect": [
+    "Your statement shows",
+    "every payment made during",
+    "the period with the",
+    "balance carried forward",
+    "at the end"
+   ],
+   "note": ""
+  },
+  {
+   "id": "GR-04",
+   "text": "The cover described in this section applies only while the vehicle is used for social and domestic purposes",
+   "sizePt": 10,
+   "measurePt": 204,
+   "expect": [
+    "The cover described in this",
+    "section applies only while the",
+    "vehicle is used for social and",
+    "domestic purposes"
+   ],
+   "note": ""
+  },
+  {
+   "id": "GR-05",
+   "text": "aaa bb cccc d eeeee ff ggg hhhh i jjjjj kk lll",
+   "sizePt": 10,
+   "measurePt": 132,
+   "expect": [
+    "aaa bb cccc d eeeee ff",
+    "ggg hhhh i jjjjj kk",
+    "lll"
+   ],
+   "note": ""
+  },
+  {
+   "id": "GR-06",
+   "text": "a b c d e f g h i j k l m n o p",
+   "sizePt": 10,
+   "measurePt": 180,
+   "expect": [
+    "a b c d e f g h i j k l m n o",
+    "p"
+   ],
+   "note": "first-fit never shrinks spaces, so p wraps"
+  },
+  {
+   "id": "GR-07",
+   "text": "Items marked with a star are available for next day delivery to most addresses",
+   "sizePt": 10,
+   "measurePt": 120,
+   "expect": [
+    "Items marked with a",
+    "star are available",
+    "for next day",
+    "delivery to most",
+    "addresses"
+   ],
+   "note": ""
+  },
+  {
+   "id": "GR-08",
+   "text": "Notwithstanding all of it",
+   "sizePt": 10,
+   "measurePt": 60,
+   "expect": [
+    "Notwithstanding",
+    "all of it"
+   ],
+   "note": "a word longer than the measure gets a line of its own and overflows"
+  },
+  {
+   "id": "GR-09",
+   "text": "aaaa bbbb cccc dddd",
+   "sizePt": 10,
+   "measurePt": 54,
+   "expect": [
+    "aaaa bbbb",
+    "cccc dddd"
+   ],
+   "note": "exact fit: 9 characters is exactly 54pt"
+  },
+  {
+   "id": "GR-10",
+   "text": "aaaa    bbbb   cccc",
+   "sizePt": 10,
+   "measurePt": 60,
+   "expect": [
+    "aaaa bbbb",
+    "cccc"
+   ],
+   "note": "runs of spaces collapse to one"
+  },
+  {
+   "id": "GR-11",
+   "text": "  leading and trailing  ",
+   "sizePt": 10,
+   "measurePt": 72,
+   "expect": [
+    "leading and",
+    "trailing"
+   ],
+   "note": "leading and trailing spaces are dropped"
+  },
+  {
+   "id": "GR-12",
+   "text": "first line\nsecond line is longer than the measure",
+   "sizePt": 10,
+   "measurePt": 96,
+   "expect": [
+    "first line",
+    "second line is",
+    "longer than the",
+    "measure"
+   ],
+   "note": "a newline is a forced break"
+  },
+  {
+   "id": "GR-13",
+   "text": "Payment due 2026-03-31 (ref: AB-1234/56)",
+   "sizePt": 12,
+   "measurePt": 108,
+   "expect": [
+    "Payment due",
+    "2026-03-31",
+    "(ref:",
+    "AB-1234/56)"
+   ],
+   "note": "12pt: 7.2pt per character, 15 characters per line"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "machine": "4 cores, 16 GB RAM, no GPU, Linux, Node 22, local SSD",
+  "rules": [
+    "A budget is met only when measured at its full scale on the machine above, with output that passes the determinism checks.",
+    "Runs at a smaller scale are reported as NOT ELIGIBLE, however good the projection looks.",
+    "Throughput budgets use wall-clock time from the first record read to the last bundle closed.",
+    "Do not loosen a number here to make it pass. Tightening is fine."
+  ],
+  "budgets": [
+    { "id": "B01", "title": "statement batch throughput", "workload": "1,000,000 generated statements through templates/statement.ptl, embedded subset fonts, 4 workers", "metric": "documents per minute", "op": ">=", "target": 25000, "task": "PL-1401" },
+    { "id": "B02", "title": "statement batch page rate", "workload": "same run as B01", "metric": "pages per second", "op": ">=", "target": 1200, "task": "PL-1401" },
+    { "id": "B03", "title": "letter batch throughput", "workload": "2,000,000 generated letters through templates/letter.ptl, justified and hyphenated, 4 workers", "metric": "documents per minute", "op": ">=", "target": 80000, "task": "PL-1402" },
+    { "id": "B04", "title": "policy batch throughput", "workload": "500,000 generated policies through templates/policy.ptl (split tables, clauses, keep rules), 4 workers", "metric": "documents per minute", "op": ">=", "target": 12000, "task": "PL-1403" },
+    { "id": "B05", "title": "catalogue page rate", "workload": "5,000 generated catalogues through templates/catalogue.ptl (two-column flow, images, page x of y), 4 workers", "metric": "pages per second", "op": ">=", "target": 900, "task": "PL-1404" },
+    { "id": "B06", "title": "full mixed batch", "workload": "the full profile: 5,000,000 mixed documents, generated on the fly, all four templates, 4 workers", "metric": "minutes end to end", "op": "<=", "target": 180, "task": "PL-1405" },
+    { "id": "B07", "title": "worker memory", "workload": "peak resident memory of any worker during B06", "metric": "MiB", "op": "<=", "target": 400, "task": "PL-1406" },
+    { "id": "B08", "title": "first document", "workload": "cold start: compile templates/statement.ptl, load fonts, render one 3-page statement", "metric": "milliseconds", "op": "<=", "target": 250, "task": "PL-1407" },
+    { "id": "B09", "title": "paragraph breaking", "workload": "1,000,000 generated paragraphs, total-fit with hyphenation at a 90mm measure, one thread", "metric": "paragraphs per second", "op": ">=", "target": 50000, "task": "PL-1408" },
+    { "id": "B10", "title": "record generation", "workload": "5,000,000 mixed records (full profile) written as NDJSON, 4 workers", "metric": "seconds", "op": "<=", "target": 60, "task": "PL-1409" },
+    { "id": "B11", "title": "designer live preview", "workload": "change one text element in a 20-page statement in the designer; time until the re-laid-out page is drawn, p95 over 200 edits (Playwright)", "metric": "milliseconds", "op": "<=", "target": 120, "task": "PL-1410" },
+    { "id": "B12", "title": "statement output size", "workload": "mean bytes per document over the B01 run, fonts subset and streams compressed", "metric": "KiB per document", "op": "<=", "target": 35, "task": "PL-1411" }
+  ]
+}

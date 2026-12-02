@@ -1,0 +1,404 @@
+{
+ "kind": "keep",
+ "cases": [
+  {
+   "id": "WO-01",
+   "kind": "paragraph",
+   "lines": 10,
+   "fitsOnPage": 4,
+   "pageLines": 40,
+   "orphans": 2,
+   "widows": 2,
+   "expect": [
+    4,
+    6
+   ],
+   "note": ""
+  },
+  {
+   "id": "WO-02",
+   "kind": "paragraph",
+   "lines": 10,
+   "fitsOnPage": 9,
+   "pageLines": 40,
+   "orphans": 2,
+   "widows": 2,
+   "expect": [
+    8,
+    2
+   ],
+   "note": "two widows: one line goes back"
+  },
+  {
+   "id": "WO-03",
+   "kind": "paragraph",
+   "lines": 5,
+   "fitsOnPage": 1,
+   "pageLines": 40,
+   "orphans": 2,
+   "widows": 2,
+   "expect": [
+    0,
+    5
+   ],
+   "note": "one line would be an orphan, so the paragraph moves"
+  },
+  {
+   "id": "WO-04",
+   "kind": "paragraph",
+   "lines": 100,
+   "fitsOnPage": 7,
+   "pageLines": 40,
+   "orphans": 2,
+   "widows": 2,
+   "expect": [
+    7,
+    40,
+    40,
+    13
+   ],
+   "note": "long paragraph across four pages"
+  },
+  {
+   "id": "WO-05",
+   "kind": "paragraph",
+   "lines": 3,
+   "fitsOnPage": 2,
+   "pageLines": 40,
+   "orphans": 2,
+   "widows": 2,
+   "expect": [
+    0,
+    3
+   ],
+   "note": "too short to split legally, so it moves"
+  },
+  {
+   "id": "WO-06",
+   "kind": "paragraph",
+   "lines": 12,
+   "fitsOnPage": 6,
+   "pageLines": 6,
+   "orphans": 3,
+   "widows": 3,
+   "expect": [
+    6,
+    6
+   ],
+   "note": "orphans and widows of 3 with a 6-line page"
+  },
+  {
+   "id": "WO-07",
+   "kind": "paragraph",
+   "lines": 41,
+   "fitsOnPage": 40,
+   "pageLines": 40,
+   "orphans": 2,
+   "widows": 2,
+   "expect": [
+    39,
+    2
+   ],
+   "note": "40 fit but the last line would be a widow"
+  },
+  {
+   "id": "WO-08",
+   "kind": "paragraph",
+   "lines": 8,
+   "fitsOnPage": 8,
+   "pageLines": 40,
+   "orphans": 2,
+   "widows": 2,
+   "expect": [
+    8
+   ],
+   "note": "exact fit"
+  },
+  {
+   "id": "KP-01",
+   "kind": "blocks",
+   "blocks": [
+    {
+     "id": "p1",
+     "lines": 37,
+     "keepWithNext": false,
+     "keepTogether": false
+    },
+    {
+     "id": "h1",
+     "lines": 2,
+     "keepWithNext": true,
+     "keepTogether": false
+    },
+    {
+     "id": "p2",
+     "lines": 10,
+     "keepWithNext": false,
+     "keepTogether": false
+    }
+   ],
+   "firstPageLines": 40,
+   "pageLines": 40,
+   "orphans": 2,
+   "widows": 2,
+   "expect": {
+    "pages": [
+     [
+      {
+       "id": "p1",
+       "lines": 37
+      }
+     ],
+     [
+      {
+       "id": "h1",
+       "lines": 2
+      },
+      {
+       "id": "p2",
+       "lines": 10
+      }
+     ]
+    ]
+   },
+   "note": "heading moves with the first lines of its paragraph"
+  },
+  {
+   "id": "KP-02",
+   "kind": "blocks",
+   "blocks": [
+    {
+     "id": "p1",
+     "lines": 34,
+     "keepWithNext": false,
+     "keepTogether": false
+    },
+    {
+     "id": "h1",
+     "lines": 2,
+     "keepWithNext": true,
+     "keepTogether": false
+    },
+    {
+     "id": "p2",
+     "lines": 10,
+     "keepWithNext": false,
+     "keepTogether": false
+    }
+   ],
+   "firstPageLines": 40,
+   "pageLines": 40,
+   "orphans": 2,
+   "widows": 2,
+   "expect": {
+    "pages": [
+     [
+      {
+       "id": "p1",
+       "lines": 34
+      },
+      {
+       "id": "h1",
+       "lines": 2
+      },
+      {
+       "id": "p2",
+       "lines": 4
+      }
+     ],
+     [
+      {
+       "id": "p2",
+       "lines": 6
+      }
+     ]
+    ]
+   },
+   "note": "heading fits with two lines of the next paragraph"
+  },
+  {
+   "id": "KP-03",
+   "kind": "blocks",
+   "blocks": [
+    {
+     "id": "p1",
+     "lines": 30,
+     "keepWithNext": false,
+     "keepTogether": false
+    },
+    {
+     "id": "t1",
+     "lines": 15,
+     "keepWithNext": false,
+     "keepTogether": true
+    },
+    {
+     "id": "p2",
+     "lines": 5,
+     "keepWithNext": false,
+     "keepTogether": false
+    }
+   ],
+   "firstPageLines": 40,
+   "pageLines": 40,
+   "orphans": 2,
+   "widows": 2,
+   "expect": {
+    "pages": [
+     [
+      {
+       "id": "p1",
+       "lines": 30
+      }
+     ],
+     [
+      {
+       "id": "t1",
+       "lines": 15
+      },
+      {
+       "id": "p2",
+       "lines": 5
+      }
+     ]
+    ]
+   },
+   "note": "keep-together table moves whole"
+  },
+  {
+   "id": "KP-04",
+   "kind": "blocks",
+   "blocks": [
+    {
+     "id": "t1",
+     "lines": 50,
+     "keepWithNext": false,
+     "keepTogether": true
+    }
+   ],
+   "firstPageLines": 40,
+   "pageLines": 40,
+   "orphans": 2,
+   "widows": 2,
+   "expect": {
+    "pages": [
+     [
+      {
+       "id": "t1",
+       "lines": 40
+      }
+     ],
+     [
+      {
+       "id": "t1",
+       "lines": 10
+      }
+     ]
+    ]
+   },
+   "note": "keep-together block taller than a page is split like a paragraph"
+  },
+  {
+   "id": "KP-05",
+   "kind": "blocks",
+   "blocks": [
+    {
+     "id": "p1",
+     "lines": 33,
+     "keepWithNext": false,
+     "keepTogether": false
+    },
+    {
+     "id": "h1",
+     "lines": 2,
+     "keepWithNext": true,
+     "keepTogether": false
+    },
+    {
+     "id": "h2",
+     "lines": 2,
+     "keepWithNext": true,
+     "keepTogether": false
+    },
+    {
+     "id": "p2",
+     "lines": 6,
+     "keepWithNext": false,
+     "keepTogether": false
+    }
+   ],
+   "firstPageLines": 40,
+   "pageLines": 40,
+   "orphans": 2,
+   "widows": 2,
+   "expect": {
+    "pages": [
+     [
+      {
+       "id": "p1",
+       "lines": 33
+      },
+      {
+       "id": "h1",
+       "lines": 2
+      },
+      {
+       "id": "h2",
+       "lines": 2
+      },
+      {
+       "id": "p2",
+       "lines": 3
+      }
+     ],
+     [
+      {
+       "id": "p2",
+       "lines": 3
+      }
+     ]
+    ]
+   },
+   "note": "two headings chained"
+  },
+  {
+   "id": "KP-06",
+   "kind": "blocks",
+   "blocks": [
+    {
+     "id": "h1",
+     "lines": 2,
+     "keepWithNext": true,
+     "keepTogether": false
+    },
+    {
+     "id": "p1",
+     "lines": 20,
+     "keepWithNext": false,
+     "keepTogether": false
+    }
+   ],
+   "firstPageLines": 3,
+   "pageLines": 40,
+   "orphans": 2,
+   "widows": 2,
+   "expect": {
+    "pages": [
+     [
+      {
+       "id": "h1",
+       "lines": 2
+      }
+     ],
+     [
+      {
+       "id": "p1",
+       "lines": 20
+      }
+     ]
+    ]
+   },
+   "note": "the page is empty, so the heading stays even though its paragraph has to move"
+  }
+ ]
+}

@@ -1,0 +1,223 @@
+{
+ "kind": "hyphenation",
+ "cases": [
+  {
+   "id": "HY-01",
+   "patterns": [
+    "1ca",
+    "1ti"
+   ],
+   "exceptions": [],
+   "leftMin": 2,
+   "rightMin": 3,
+   "word": "location",
+   "expect": "lo-ca-tion",
+   "note": "odd digits allow a break"
+  },
+  {
+   "id": "HY-02",
+   "patterns": [
+    "1ca",
+    "1ti",
+    "2tion"
+   ],
+   "exceptions": [],
+   "leftMin": 2,
+   "rightMin": 3,
+   "word": "location",
+   "expect": "lo-cation",
+   "note": "an even digit from a longer pattern suppresses a break"
+  },
+  {
+   "id": "HY-03",
+   "patterns": [
+    "a1ti",
+    "1ca"
+   ],
+   "exceptions": [],
+   "leftMin": 2,
+   "rightMin": 3,
+   "word": "Location",
+   "expect": "Lo-ca-tion",
+   "note": "matching ignores case; output keeps it"
+  },
+  {
+   "id": "HY-04",
+   "patterns": [
+    "1na",
+    "1ti",
+    "n1t"
+   ],
+   "exceptions": [],
+   "leftMin": 2,
+   "rightMin": 3,
+   "word": "international",
+   "expect": "in-ter-na-tio-nal",
+   "note": ""
+  },
+  {
+   "id": "HY-05",
+   "patterns": [
+    "1na",
+    "1ti",
+    "n1t",
+    "2nat"
+   ],
+   "exceptions": [],
+   "leftMin": 2,
+   "rightMin": 3,
+   "word": "international",
+   "expect": "in-terna-tio-nal",
+   "note": "2nat removes the break before 'na' in 'terna'"
+  },
+  {
+   "id": "HY-06",
+   "patterns": [
+    "1ti",
+    "1na"
+   ],
+   "exceptions": [],
+   "leftMin": 2,
+   "rightMin": 3,
+   "word": "nation",
+   "expect": "na-tion",
+   "note": ""
+  },
+  {
+   "id": "HY-07",
+   "patterns": [
+    "n1a",
+    "1ti",
+    "o1n"
+   ],
+   "exceptions": [],
+   "leftMin": 1,
+   "rightMin": 1,
+   "word": "nation",
+   "expect": "n-a-tio-n",
+   "note": "leftMin and rightMin of 1 allow single-letter fragments"
+  },
+  {
+   "id": "HY-08",
+   "patterns": [
+    ".re1",
+    "1ment"
+   ],
+   "exceptions": [],
+   "leftMin": 2,
+   "rightMin": 3,
+   "word": "replacement",
+   "expect": "re-place-ment",
+   "note": "dot anchors a pattern at the word edge"
+  },
+  {
+   "id": "HY-09",
+   "patterns": [
+    "1ment",
+    ".re1",
+    "2pl"
+   ],
+   "exceptions": [],
+   "leftMin": 2,
+   "rightMin": 3,
+   "word": "replacement",
+   "expect": "replace-ment",
+   "note": "2pl beats .re1 at the same gap"
+  },
+  {
+   "id": "HY-10",
+   "patterns": [
+    "1ty",
+    "1vy"
+   ],
+   "exceptions": [],
+   "leftMin": 2,
+   "rightMin": 3,
+   "word": "heavy-duty",
+   "expect": "heavy-duty",
+   "note": "parts of a hyphenated word are hyphenated separately; rightMin 3 blocks both"
+  },
+  {
+   "id": "HY-11",
+   "patterns": [
+    "1ty",
+    "1vy"
+   ],
+   "exceptions": [],
+   "leftMin": 2,
+   "rightMin": 2,
+   "word": "heavy-duty",
+   "expect": "hea-vy-du-ty",
+   "note": "rightMin 2 lets both through"
+  },
+  {
+   "id": "HY-12",
+   "patterns": [
+    "1ca",
+    "1ti"
+   ],
+   "exceptions": [
+    "lo-cat-ion"
+   ],
+   "leftMin": 2,
+   "rightMin": 3,
+   "word": "location",
+   "expect": "lo-cat-ion",
+   "note": "an exception overrides the patterns"
+  },
+  {
+   "id": "HY-13",
+   "patterns": [
+    "1ca",
+    "1ti"
+   ],
+   "exceptions": [],
+   "leftMin": 2,
+   "rightMin": 3,
+   "word": "loc4tion",
+   "expect": "loc4tion",
+   "note": "a word with a digit in it is never hyphenated"
+  },
+  {
+   "id": "HY-14",
+   "patterns": [
+    "1je"
+   ],
+   "exceptions": [
+    "pro-ject"
+   ],
+   "leftMin": 2,
+   "rightMin": 3,
+   "word": "Project",
+   "expect": "Pro-ject",
+   "note": "exceptions match ignoring case"
+  },
+  {
+   "id": "HY-15",
+   "patterns": [
+    "e1c",
+    "1ct"
+   ],
+   "exceptions": [],
+   "leftMin": 2,
+   "rightMin": 3,
+   "word": "elect",
+   "expect": "elect",
+   "note": "rightMin 3 removes the only candidate"
+  },
+  {
+   "id": "HY-16",
+   "patterns": [
+    "1ti",
+    "o1n",
+    "4on."
+   ],
+   "exceptions": [],
+   "leftMin": 2,
+   "rightMin": 2,
+   "word": "cation",
+   "expect": "ca-tion",
+   "note": "4on. at the word end suppresses o1n"
+  }
+ ]
+}

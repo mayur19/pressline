@@ -1,0 +1,1194 @@
+{
+ "kind": "table",
+ "cases": [
+  {
+   "id": "TB-01",
+   "input": {
+    "headerHeight": 20,
+    "repeatHeader": true,
+    "carryLineHeight": 0,
+    "firstPageHeight": 200,
+    "pageHeight": 700,
+    "rows": [
+     {
+      "height": 30,
+      "amount": 100,
+      "keepWithNext": false
+     },
+     {
+      "height": 30,
+      "amount": 200,
+      "keepWithNext": false
+     },
+     {
+      "height": 30,
+      "amount": -50,
+      "keepWithNext": false
+     }
+    ]
+   },
+   "expect": {
+    "pages": [
+     {
+      "rows": [
+       0,
+       1,
+       2
+      ],
+      "carried": 250
+     }
+    ]
+   },
+   "note": "fits on the first page"
+  },
+  {
+   "id": "TB-02",
+   "input": {
+    "headerHeight": 20,
+    "repeatHeader": true,
+    "carryLineHeight": 0,
+    "firstPageHeight": 100,
+    "pageHeight": 100,
+    "rows": [
+     {
+      "height": 30,
+      "amount": 1,
+      "keepWithNext": false
+     },
+     {
+      "height": 30,
+      "amount": 2,
+      "keepWithNext": false
+     },
+     {
+      "height": 30,
+      "amount": 3,
+      "keepWithNext": false
+     },
+     {
+      "height": 30,
+      "amount": 4,
+      "keepWithNext": false
+     },
+     {
+      "height": 30,
+      "amount": 5,
+      "keepWithNext": false
+     }
+    ]
+   },
+   "expect": {
+    "pages": [
+     {
+      "rows": [
+       0,
+       1
+      ],
+      "carried": 3
+     },
+     {
+      "rows": [
+       2,
+       3
+      ],
+      "carried": 10
+     },
+     {
+      "rows": [
+       4
+      ],
+      "carried": 15
+     }
+    ]
+   },
+   "note": "splits after row 2; header repeats"
+  },
+  {
+   "id": "TB-03",
+   "input": {
+    "headerHeight": 20,
+    "repeatHeader": false,
+    "carryLineHeight": 0,
+    "firstPageHeight": 100,
+    "pageHeight": 100,
+    "rows": [
+     {
+      "height": 30,
+      "amount": 1,
+      "keepWithNext": false
+     },
+     {
+      "height": 30,
+      "amount": 2,
+      "keepWithNext": false
+     },
+     {
+      "height": 30,
+      "amount": 3,
+      "keepWithNext": false
+     },
+     {
+      "height": 30,
+      "amount": 4,
+      "keepWithNext": false
+     },
+     {
+      "height": 30,
+      "amount": 5,
+      "keepWithNext": false
+     }
+    ]
+   },
+   "expect": {
+    "pages": [
+     {
+      "rows": [
+       0,
+       1
+      ],
+      "carried": 3
+     },
+     {
+      "rows": [
+       2,
+       3,
+       4
+      ],
+      "carried": 15
+     }
+    ]
+   },
+   "note": "no repeated header leaves room for an extra row"
+  },
+  {
+   "id": "TB-04",
+   "input": {
+    "headerHeight": 20,
+    "repeatHeader": true,
+    "carryLineHeight": 15,
+    "firstPageHeight": 130,
+    "pageHeight": 130,
+    "rows": [
+     {
+      "height": 30,
+      "amount": 1000,
+      "keepWithNext": false
+     },
+     {
+      "height": 30,
+      "amount": -250,
+      "keepWithNext": false
+     },
+     {
+      "height": 30,
+      "amount": 500,
+      "keepWithNext": false
+     },
+     {
+      "height": 30,
+      "amount": 125,
+      "keepWithNext": false
+     },
+     {
+      "height": 30,
+      "amount": -75,
+      "keepWithNext": false
+     },
+     {
+      "height": 30,
+      "amount": 10,
+      "keepWithNext": false
+     }
+    ]
+   },
+   "expect": {
+    "pages": [
+     {
+      "rows": [
+       0,
+       1,
+       2
+      ],
+      "carried": 1250
+     },
+     {
+      "rows": [
+       3,
+       4,
+       5
+      ],
+      "carried": 1310
+     }
+    ]
+   },
+   "note": "carried-forward lines take space at the bottom and top"
+  },
+  {
+   "id": "TB-05",
+   "input": {
+    "headerHeight": 20,
+    "repeatHeader": true,
+    "carryLineHeight": 15,
+    "firstPageHeight": 110,
+    "pageHeight": 200,
+    "rows": [
+     {
+      "height": 30,
+      "amount": 1,
+      "keepWithNext": false
+     },
+     {
+      "height": 30,
+      "amount": 2,
+      "keepWithNext": false
+     },
+     {
+      "height": 30,
+      "amount": 3,
+      "keepWithNext": false
+     }
+    ]
+   },
+   "expect": {
+    "pages": [
+     {
+      "rows": [
+       0,
+       1,
+       2
+      ],
+      "carried": 6
+     }
+    ]
+   },
+   "note": "the last row needs no carry line, so it fits"
+  },
+  {
+   "id": "TB-06",
+   "input": {
+    "headerHeight": 10,
+    "repeatHeader": true,
+    "carryLineHeight": 0,
+    "firstPageHeight": 100,
+    "pageHeight": 100,
+    "rows": [
+     {
+      "height": 40,
+      "amount": 1,
+      "keepWithNext": false
+     },
+     {
+      "height": 30,
+      "amount": 2,
+      "keepWithNext": true
+     },
+     {
+      "height": 30,
+      "amount": 3,
+      "keepWithNext": false
+     },
+     {
+      "height": 20,
+      "amount": 4,
+      "keepWithNext": false
+     }
+    ]
+   },
+   "expect": {
+    "pages": [
+     {
+      "rows": [
+       0
+      ],
+      "carried": 1
+     },
+     {
+      "rows": [
+       1,
+       2,
+       3
+      ],
+      "carried": 10
+     }
+    ]
+   },
+   "note": "keep-with-next pulls row 2 onto the next page"
+  },
+  {
+   "id": "TB-07",
+   "input": {
+    "headerHeight": 10,
+    "repeatHeader": true,
+    "carryLineHeight": 0,
+    "firstPageHeight": 100,
+    "pageHeight": 100,
+    "rows": [
+     {
+      "height": 50,
+      "amount": 1,
+      "keepWithNext": true
+     },
+     {
+      "height": 50,
+      "amount": 2,
+      "keepWithNext": true
+     },
+     {
+      "height": 50,
+      "amount": 3,
+      "keepWithNext": false
+     },
+     {
+      "height": 10,
+      "amount": 4,
+      "keepWithNext": false
+     }
+    ]
+   },
+   "expect": {
+    "pages": [
+     {
+      "rows": [],
+      "carried": 0
+     },
+     {
+      "rows": [
+       0
+      ],
+      "carried": 1
+     },
+     {
+      "rows": [
+       1
+      ],
+      "carried": 3
+     },
+     {
+      "rows": [
+       2,
+       3
+      ],
+      "carried": 10
+     }
+    ]
+   },
+   "note": "a chain too tall for any page: the first page stays empty, then the chain is broken"
+  },
+  {
+   "id": "TB-08",
+   "input": {
+    "headerHeight": 20,
+    "repeatHeader": true,
+    "carryLineHeight": 0,
+    "firstPageHeight": 40,
+    "pageHeight": 200,
+    "rows": [
+     {
+      "height": 30,
+      "amount": 7,
+      "keepWithNext": false
+     },
+     {
+      "height": 30,
+      "amount": 8,
+      "keepWithNext": false
+     }
+    ]
+   },
+   "expect": {
+    "pages": [
+     {
+      "rows": [],
+      "carried": 0
+     },
+     {
+      "rows": [
+       0,
+       1
+      ],
+      "carried": 15
+     }
+    ]
+   },
+   "note": "first page too short: the table starts on the next page"
+  },
+  {
+   "id": "TB-09",
+   "input": {
+    "headerHeight": 20,
+    "repeatHeader": true,
+    "carryLineHeight": 0,
+    "firstPageHeight": 100,
+    "pageHeight": 100,
+    "rows": [
+     {
+      "height": 30,
+      "amount": 1,
+      "keepWithNext": false
+     },
+     {
+      "height": 90,
+      "amount": 2,
+      "keepWithNext": false
+     }
+    ]
+   },
+   "expect": {
+    "error": "ROW_TOO_TALL"
+   },
+   "note": "a row taller than a page is an error"
+  },
+  {
+   "id": "TB-10",
+   "input": {
+    "headerHeight": 12,
+    "repeatHeader": true,
+    "carryLineHeight": 12,
+    "firstPageHeight": 300,
+    "pageHeight": 700,
+    "rows": [
+     {
+      "height": 12,
+      "amount": -50,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -13,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 24,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -40,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -3,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 34,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -30,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 7,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 44,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -20,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 17,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -47,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -10,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 27,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -37,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 0,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 37,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -27,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 10,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 47,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -17,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 20,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -44,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -7,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 30,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -34,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 3,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 40,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -24,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 13,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 50,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -14,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 23,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -41,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -4,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 33,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -31,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 6,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 43,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -21,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 16,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -48,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -11,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 26,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -38,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -1,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 36,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -28,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 9,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 46,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -18,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 19,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -45,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -8,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 29,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -35,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 2,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 39,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -25,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 12,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 49,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -15,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 22,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -42,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -5,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 32,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -32,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 5,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 42,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -22,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 15,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -49,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -12,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 25,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -39,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -2,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 35,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -29,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 8,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 45,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -19,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 18,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -46,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -9,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 28,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -36,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 1,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 38,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -26,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 11,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 48,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -16,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 21,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -43,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -6,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 31,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -33,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 4,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 41,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -23,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 14,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -50,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -13,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 24,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -40,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -3,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 34,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -30,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 7,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 44,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -20,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 17,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -47,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -10,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 27,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -37,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 0,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 37,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": -27,
+      "keepWithNext": false
+     },
+     {
+      "height": 12,
+      "amount": 10,
+      "keepWithNext": false
+     }
+    ]
+   },
+   "expect": {
+    "pages": [
+     {
+      "rows": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22
+      ],
+      "carried": -71
+     },
+     {
+      "rows": [
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       59,
+       60,
+       61,
+       62,
+       63,
+       64,
+       65,
+       66,
+       67,
+       68,
+       69,
+       70,
+       71,
+       72,
+       73,
+       74,
+       75,
+       76,
+       77
+      ],
+      "carried": -51
+     },
+     {
+      "rows": [
+       78,
+       79,
+       80,
+       81,
+       82,
+       83,
+       84,
+       85,
+       86,
+       87,
+       88,
+       89,
+       90,
+       91,
+       92,
+       93,
+       94,
+       95,
+       96,
+       97,
+       98,
+       99,
+       100,
+       101,
+       102,
+       103,
+       104,
+       105,
+       106,
+       107,
+       108,
+       109,
+       110,
+       111,
+       112,
+       113,
+       114,
+       115,
+       116,
+       117,
+       118,
+       119
+      ],
+      "carried": -77
+     }
+    ]
+   },
+   "note": "many pages of uniform rows"
+  }
+ ]
+}
