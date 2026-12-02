@@ -1,0 +1,38 @@
+# Insurance policy schedule: a coverage table that must never split a
+# row, followed by numbered clauses whose headings stay with their text.
+
+template policy
+schema policy
+
+page A4 margins 20mm 20mm 22mm 20mm
+
+style body   font "Pressline Serif" size 9pt leading 11.5pt align justify hyphenate space-after 4pt
+style clause font "Pressline Sans Bold" size 9.5pt leading 12pt space-before 8pt keep-with-next
+style h1     font "Pressline Sans Bold" size 15pt leading 19pt space-after 8pt
+style small  font "Pressline Sans" size 7.5pt leading 9pt
+
+header {
+  para small "Policy {record.policyNumber} - effective {date(record.effectiveFrom)} - page {page} of {pages}"
+}
+
+body {
+  heading 1 "Policy schedule"
+  para body "Policyholder: {record.holder.firstName} {record.holder.lastName}, {record.holder.postcode}"
+
+  table record.coverages repeat-header zebra {
+    column "Code"        width 16mm          value row.code
+    column "Cover"       width *             value row.description
+    column "Limit"       width 26mm decimal  value money(row.limitCents, record.currency)
+    column "Excess"      width 22mm decimal  value money(row.excessCents, record.currency)
+    column "Premium"     width 22mm decimal  value money(row.premiumCents, record.currency)
+  }
+
+  pagebreak
+  heading 1 "Terms and conditions"
+  for c in record.clauses {
+    para clause "{c.number} {c.heading}"
+    for t in c.text {
+      para body "{t}"
+    }
+  }
+}

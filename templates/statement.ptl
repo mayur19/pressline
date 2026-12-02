@@ -1,0 +1,46 @@
+# Monthly account statement. The transaction table can run from a few
+# rows to well over a thousand, so it repeats its header and carries the
+# running balance from page to page.
+
+template statement
+schema statement
+
+page A4 margins 20mm 18mm 22mm 18mm
+
+style body    font "Pressline Serif" size 9.5pt leading 12pt align justify hyphenate
+style h1      font "Pressline Sans Bold" size 16pt leading 20pt space-after 8pt
+style small   font "Pressline Sans" size 7.5pt leading 9pt
+style warning font "Pressline Sans Bold" size 9.5pt leading 12pt space-before 6pt space-after 6pt
+
+header {
+  para small "Statement {record.id} - page {page} of {pages}"
+}
+
+footer {
+  para small "Questions about this statement? Write to us quoting account {record.account}."
+}
+
+body {
+  para body "{record.customer.salutation} {record.customer.firstName} {record.customer.lastName}"
+  for line in record.customer.address {
+    para body "{line}"
+  }
+  para body "{record.customer.postcode}"
+
+  heading 1 "Account statement"
+  para body "Account {record.account}, {date(record.period.from)} to {date(record.period.to)}. Opening balance {money(record.openingBalanceCents, record.currency)}."
+
+  if record.overdue {
+    para warning "Your account is overdue. Please make a payment as soon as you can."
+  }
+
+  table record.transactions repeat-header carry-forward row.amountCents {
+    column "Date"    width 24mm         value date(row.date)
+    column "Details" width *            value row.description
+    column "Amount"  width 28mm decimal value money(row.amountCents, record.currency)
+  }
+
+  for notice in record.notices {
+    para body "{notice}"
+  }
+}

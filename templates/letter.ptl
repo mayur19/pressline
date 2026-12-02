@@ -1,0 +1,33 @@
+# Plain correspondence: address block, date, subject, justified body
+# text with hyphenation, sign-off and an optional list of enclosures.
+
+template letter
+schema letter
+
+page A4 margins 25mm 22mm 25mm 22mm
+
+style body  font "Pressline Serif" size 10.5pt leading 13.5pt align justify hyphenate space-after 6pt
+style addr  font "Pressline Serif" size 10.5pt leading 13pt
+style subj  font "Pressline Sans Bold" size 10.5pt leading 13.5pt space-before 12pt space-after 9pt
+
+body {
+  para addr "{record.recipient.salutation} {record.recipient.firstName} {record.recipient.lastName}"
+  for line in record.recipient.address {
+    para addr "{line}"
+  }
+  para addr "{record.recipient.postcode}"
+  para addr "{date(record.date)}"
+  para subj "{record.subject}"
+  para body "Dear {record.recipient.salutation} {record.recipient.lastName},"
+  for p in record.paragraphs {
+    para body "{p}"
+  }
+  para body "Yours sincerely,"
+  para body "{record.signOff}"
+  if count(record.attachments) > 0 {
+    para body "{plural(count(record.attachments), 'Enclosure', 'Enclosures')}:"
+    for a in record.attachments {
+      para body "{a}"
+    }
+  }
+}

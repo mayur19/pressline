@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pressline designer</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="bar">
+    <strong>Pressline</strong>
+    <label>Template <select id="template"></select></label>
+    <button id="preview" type="button">Preview with sample data</button>
+    <button id="validate" type="button">Check template</button>
+    <button id="sample" type="button">Plain sample letter</button>
+  </header>
+  <main class="layout">
+    <aside class="palette" aria-label="Elements">
+      <h2>Elements</h2>
+      <button data-element="para" type="button">Paragraph</button>
+      <button data-element="heading" type="button">Heading</button>
+      <button data-element="table" type="button">Table</button>
+      <button data-element="image" type="button">Image</button>
+      <button data-element="barcode" type="button">Barcode</button>
+      <button data-element="pagebreak" type="button">Page break</button>
+      <h2>Data</h2>
+      <ul id="fields" class="fields"><li class="muted">Field list comes from the record schema (PL-1306).</li></ul>
+    </aside>
+    <section class="stage" aria-label="Page">
+      <div id="page" class="page"><p class="muted">The page canvas is not built yet (PL-1301).</p></div>
+      <iframe id="pdf" title="PDF preview" hidden></iframe>
+    </section>
+    <aside class="props" aria-label="Properties">
+      <h2>Source</h2>
+      <pre id="source" class="source"></pre>
+    </aside>
+  </main>
+  <footer id="status" class="status" role="status">Ready.</footer>
+  <script type="module" src="/designer.js"></script>
+</body>
+</html>

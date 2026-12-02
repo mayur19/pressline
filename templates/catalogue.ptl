@@ -1,0 +1,33 @@
+# Product catalogue: section introductions, then item listings in two
+# columns, with a running page count. A large catalogue is thousands of
+# items and hundreds of pages, written as a stream.
+
+template catalogue
+schema catalogue
+
+page A4 margins 15mm 14mm 18mm 14mm columns 2 gap 6mm
+
+style title  font "Pressline Sans Bold" size 24pt leading 28pt space-after 12pt
+style sect   font "Pressline Sans Bold" size 13pt leading 16pt space-before 10pt space-after 4pt keep-with-next
+style body   font "Pressline Serif" size 8.5pt leading 10.5pt align justify hyphenate
+style item   font "Pressline Sans Bold" size 8.5pt leading 10.5pt keep-with-next
+style price  font "Pressline Sans" size 8.5pt leading 10.5pt align right
+style small  font "Pressline Sans" size 7pt leading 8.5pt
+
+footer {
+  para small "{record.title} - {record.region} - page {page} of {pages}"
+}
+
+body {
+  para title "{record.title}"
+  for s in record.sections {
+    para sect "{s.title}"
+    para body "{s.intro}"
+    for it in s.items {
+      para item "{it.name}"
+      para body "{it.description}"
+      para price "{it.sku} - {it.unit} - {money(it.priceCents, record.currency)}"
+      barcode code128 it.sku
+    }
+  }
+}
